@@ -1,0 +1,283 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>369 Reflection Journal</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Georgia, serif;
+
+  background: #101827;
+
+  color: #f5ead2;
+
+  padding: 24px 16px;
+
+}
+
+main { max-width: 650px; margin: auto; }
+
+header { text-align: center; padding: 30px 0; }
+
+.logo { color: #d7b46a; font-size: 14px; letter-spacing: 5px; }
+
+h1 { font-size: 34px; margin-bottom: 8px; }
+
+.sub { color: #b6bdc9; font-family: Arial, sans-serif; }
+
+section {
+
+  background: #1b293c;
+
+  border: 1px solid #344258;
+
+  border-radius: 14px;
+
+  padding: 20px;
+
+  margin: 18px 0;
+
+}
+
+label { display: block; margin: 14px 0 8px; }
+
+input, textarea {
+
+  width: 100%;
+
+  padding: 13px;
+
+  border-radius: 8px;
+
+  border: 1px solid #536176;
+
+  background: #101827;
+
+  color: white;
+
+  font: 15px Arial, sans-serif;
+
+}
+
+textarea { min-height: 130px; resize: vertical; }
+
+button {
+
+  border: 0;
+
+  border-radius: 8px;
+
+  padding: 13px 18px;
+
+  margin-top: 14px;
+
+  background: #d7b46a;
+
+  color: #172033;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+.entry {
+
+  border-top: 1px solid #536176;
+
+  padding: 14px 0;
+
+  font-family: Arial, sans-serif;
+
+}
+
+.entry small { color: #d7b46a; }
+
+.entry p { white-space: pre-wrap; line-height: 1.5; }
+
+.delete { background: #7c3941; color: white; margin-top: 0; }
+
+footer { text-align: center; color: #aab2c0; padding: 25px; }
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+  <div class="logo">369 • SELF DISCOVERY</div>
+
+  <h1>Reflection Journal</h1>
+
+  <p class="sub">Question. Observe. Understand. Evolve.</p>
+
+</header>
+
+<section>
+
+  <h2>Today's reflection</h2>
+
+  <p class="sub">Take a moment. Be honest with yourself.</p>
+
+  <label for="question">What is on your mind today?</label>
+
+  <input id="question" placeholder="Write a reflection title...">
+
+  <label for="thoughts">Your thoughts</label>
+
+  <textarea id="thoughts" placeholder="What did today teach you?"></textarea>
+
+  <button onclick="saveEntry()">Save reflection</button>
+
+</section>
+
+<section>
+
+  <h2>Your reflection history</h2>
+
+  <div id="entries"></div>
+
+</section>
+
+<footer>
+
+  EVOLVE • ALIGN • RISE<br><br>
+
+  Your journey. Your awareness. Your words.
+
+</footer>
+
+</main>
+
+<script>
+
+function getEntries() {
+
+  return JSON.parse(localStorage.getItem("369entries") || "[]");
+
+}
+
+function saveEntry() {
+
+  const title = document.getElementById("question").value.trim();
+
+  const thoughts = document.getElementById("thoughts").value.trim();
+
+  if (!title || !thoughts) {
+
+    alert("Please complete both fields.");
+
+    return;
+
+  }
+
+  const entries = getEntries();
+
+  entries.unshift({
+
+    title,
+
+    thoughts,
+
+    date: new Date().toLocaleString()
+
+  });
+
+  localStorage.setItem("369entries", JSON.stringify(entries));
+
+  document.getElementById("question").value = "";
+
+  document.getElementById("thoughts").value = "";
+
+  displayEntries();
+
+}
+
+function deleteEntry(index) {
+
+  const entries = getEntries();
+
+  entries.splice(index, 1);
+
+  localStorage.setItem("369entries", JSON.stringify(entries));
+
+  displayEntries();
+
+}
+
+function displayEntries() {
+
+  const entries = getEntries();
+
+  const container = document.getElementById("entries");
+
+  container.innerHTML = "";
+
+  if (!entries.length) {
+
+    container.textContent = "Your reflections will appear here.";
+
+    return;
+
+  }
+
+  entries.forEach((entry, index) => {
+
+    const item = document.createElement("article");
+
+    item.className = "entry";
+
+    const date = document.createElement("small");
+
+    date.textContent = entry.date;
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = entry.title;
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = entry.thoughts;
+
+    const button = document.createElement("button");
+
+    button.className = "delete";
+
+    button.textContent = "Delete";
+
+    button.onclick = () => deleteEntry(index);
+
+    item.append(date, heading, paragraph, button);
+
+    container.appendChild(item);
+
+  });
+
+}
+
+displayEntries();
+
+</script>
+
+</body>
+
+</html>
